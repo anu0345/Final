@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Memory Album</title>
+
+<style>
+
+body{
+    font-family: 'Arial';
+    background: linear-gradient(135deg, #eaf4ff, #f7f9fc);
+    text-align:center;
+    margin:0;
+}
+
+/* TITLE */
+h2{
+    margin-top:20px;
+    color:#333;
+    font-size:28px;
+}
+
+/* GRID */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:25px;
+    padding:40px;
+}
+
+/* MEMORY CARD */
+.card{
+    background:white;
+    border-radius:15px;
+    padding:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+/* HOVER EFFECT */
+.card:hover{
+    transform:translateY(-5px) scale(1.03);
+    box-shadow:0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* IMAGE */
+
+.card img{
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #fff;
+    transition:0.3s;
+}
+
+.card:hover img{
+    transform:scale(1.05);
+}
+
+/* DESCRIPTION */
+.card p{
+    margin-top:10px;
+    font-size:14px;
+    color:#444;
+    background:#f5f7fa;
+    padding:8px;
+    border-radius:8px;
+}
+
+/* BUTTONS */
+.btn{
+    margin-top:10px;
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+/* UPLOAD BUTTON */
+.upload-btn{
+    background:linear-gradient(135deg,#27ae60,#2ecc71);
+    color:white;
+}
+
+.upload-btn:hover{
+    transform:scale(1.05);
+}
+
+/* BACK BUTTON */
+.back{
+    background:linear-gradient(135deg,#2c3e50,#34495e);
+    color:white;
+}
+
+.back:hover{
+    transform:scale(1.05);
+}
+
+/* BUTTON WRAPPER */
+.footer{
+    margin-bottom:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>📸 Memory Album</h2>
+
+<div class="gallery">
+
+{% for memory in memories %}
+
+<div class="card" onclick="speak('{{ memory.description }}')">
+
+    <img src="/{{ memory.image_path }}">
+
+    <p>{{ memory.description }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="footer">
+
+<button class="btn upload-btn" onclick="location.href='/memory_upload'">
+➕ Upload Memory
+</button>
+
+<button class="btn back" onclick="location.href='/'">
+⬅ Back
+</button>
+
+</div>
+
+<script>
+function speak(text){
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";   // or "ta-IN"
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>

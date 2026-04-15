@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Voice Assistant</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg, #e3f2fd, #f4f7fb);
+    text-align:center;
+    margin:0;
+}
+
+/* MAIN CARD */
+.container{
+    margin-top:100px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* TITLE */
+h2{
+    font-size:28px;
+    color:#333;
+    margin-bottom:20px;
+}
+
+/* MIC BUTTON */
+.mic{
+    width:140px;
+    cursor:pointer;
+    border-radius:50%;
+    padding:15px;
+    background:white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+/* MIC HOVER + ANIMATION */
+.mic:hover{
+    transform:scale(1.1);
+    box-shadow:0 15px 30px rgba(0,123,255,0.3);
+}
+
+/* PULSE EFFECT (LISTENING) */
+.listening{
+    animation: pulse 1.2s infinite;
+    border:3px solid #007bff;
+}
+
+@keyframes pulse{
+    0% { box-shadow:0 0 0 0 rgba(0,123,255,0.5); }
+    70% { box-shadow:0 0 0 20px rgba(0,123,255,0); }
+    100% { box-shadow:0 0 0 0 rgba(0,123,255,0); }
+}
+
+/* STATUS BOX */
+.status{
+    margin-top:25px;
+    font-size:18px;
+    color:#333;
+    background:white;
+    padding:15px 20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    width:300px;
+}
+
+/* BACK BUTTON */
+.back{
+    margin-top:30px;
+    padding:12px 25px;
+    background:linear-gradient(135deg,#2c3e50,#34495e);
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.back:hover{
+    transform:scale(1.05);
+}
+
+/* SMALL ANIMATION */
+.container h2{
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from { opacity:0; transform:translateY(-10px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Voice Assistant</h2>
+
+<img src="{{ url_for('static', filename='images/mic.png') }}" class="mic" onclick="startVoice()">
+
+<div class="status" id="status">Click microphone and speak</div>
+
+<button class="back" onclick="location.href='/'">Back</button>
+
+</div>
+
+<script>
+
+function startVoice(){
+
+const recognition = new webkitSpeechRecognition();
+
+recognition.lang="en-US";
+
+recognition.start();
+
+document.getElementById("status").innerText="Listening...";
+
+recognition.onresult=function(event){
+
+var text=event.results[0][0].transcript;
+
+document.getElementById("status").innerText="You said: "+text;
+
+sendVoice(text);
+
+}
+
+}
+
+function sendVoice(text){
+
+fetch("/voice_query",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({text:text})
+})
+.then(res=>res.json())
+.then(data=>{
+
+let response = data.response;
+
+document.getElementById("status").innerText = "Assistant: "+response;
+
+let msg = new SpeechSynthesisUtterance(response);
+speechSynthesis.speak(msg);
+
+})
+.catch(err=>{
+console.log(err)
+})
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NeuroAssist Companion</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+   
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f4f7fb);
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    box-shadow:0 2px 15px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+}
+
+.logo-section{
+    display:flex;
+    align-items:center;
+}
+
+.logo-section img{
+    width:45px;
+    margin-right:10px;
+}
+
+.title{
+    font-size:22px;
+    font-weight:bold;
+    color:#333;
+}
+
+/* ICONS */
+.right-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.right-icons i{
+    font-size:20px;
+    color:#444;
+    transition:0.3s;
+}
+
+.right-icons i:hover{
+    color:#007bff;
+    transform:scale(1.2);
+}
+
+/* ================= WELCOME ================= */
+
+.welcome-text{
+    text-align:center;
+    margin-top:25px;
+}
+
+.welcome-text h3{
+    font-size:26px;
+    color:#333;
+    font-weight:bold;
+}
+
+/* ================= MAIN CARDS ================= */
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:75vh;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+/* CARD */
+.button-card{
+    width:220px;
+    height:200px;
+    background:white;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* HOVER EFFECT */
+.button-card:hover{
+    transform: translateY(-8px) scale(1.05);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* ICON INSIDE CARD */
+.button-card i{
+    font-size:35px;
+    color:#007bff;
+    margin-bottom:10px;
+}
+
+/* TEXT */
+.button-text{
+    font-size:18px;
+    font-weight:bold;
+    color:#333;
+}
+
+/* SOFT BACKGROUND ANIMATION */
+.button-card::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:linear-gradient(135deg,#e3f2fd,#ffffff);
+    top:-50%;
+    left:-50%;
+    transform:rotate(25deg);
+    opacity:0.3;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+        height:auto;
+        padding:30px 0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='logodesign.png') }}">
+        <div class="title">NeuroAssist Companion</div>
+    </div>
+
+<!-- GROUP THESE -->
+    <div class="right-icons">
+        
+
+        <div class="caregiver-icon">
+            <a href="/caregiver_dashboard">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+
+
+        <div class="logout-icon">
+            <a href="/logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+</div>
+<div class="welcome-text">
+<h3>Welcome {{ patient_name }}</h3>
+</div>
+<!-- MAIN BUTTONS -->
+
+<div class="container">
+
+<div class="button-card" onclick="location.href='/voice_assistant'">
+<i class="fa-solid fa-microphone"></i>
+<br></br>
+<div class="button-text">Voice Assistant</div>
+</div>
+
+<div class="button-card" onclick="location.href='/navigation'">
+<i class="fa-solid fa-map-location-dot"></i><br></br>
+<div class="button-text">Map Navigation</div>
+</div>
+
+<div class="button-card" onclick="location.href='/memory_album'">
+<i class="fa-solid fa-images"></i><br></br>
+<div class="button-text">Memory Album</div>
+</div>
+
+</div>
+<script>
+    let patientName = "{{ patient_name }}";
+</script>
+<script>
+
+// =============================
+// 🎤 VOICE SETUP
+// =============================
+
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+recognition.continuous = true;
+recognition.lang = "en-US";
+
+// 🔊 Speak function
+function speak(msg){
+    window.speechSynthesis.cancel();  // 🔥 old voice stop pannum
+    
+    let speech = new SpeechSynthesisUtterance(msg);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+
+// =============================
+// ⏰ TIMER SYSTEM (FIXED)
+// =============================
+
+let timer;
+
+function startTimer(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+    speak(`I am here. Do you need any help, ${patientName}?`);  
+    }, 60000); // 1 minute
+}
+
+function resetTimer(){
+    startTimer();
+}
+
+// =============================
+// 🎯 VOICE DETECTION
+// =============================
+
+recognition.onresult = function(event){
+
+    resetTimer(); // 🔥 important
+
+    let last = event.results.length - 1;
+    let result = event.results[last][0];
+    
+    let command = result.transcript.toLowerCase().trim();
+    let confidence = result.confidence;
+
+    console.log("Voice:", command, "Confidence:", confidence);
+
+     // 🔥 ONLY RESET TIMER FOR REAL VOICE
+    if(confidence > 0.6 && command.length > 2){
+        resetTimer();
+    }
+
+    if(command.includes("hi") || command.includes("hello")){
+        speak(`How can I help you, ${patientName}?`);
+    }
+
+    else if(command.includes("voice assistant")){
+        window.location="/voice_assistant";
+    }
+
+    else if(command.includes("map") || command.includes("navigation")){
+        window.location="/navigation";
+    }
+
+    else if(command.includes("memory")){
+        window.location="/memory_album";
+    }
+
+    else if(command.includes("play music")){
+    speak("Playing music");
+    window.open("https://open.spotify.com");
+}
+    else if(
+    command.includes("emergency") ||
+    command.includes("help me") ||
+    command.includes("save me")
+){
+    sendEmergencyAlert(command);
+
+    speak("Emergency sent to caregiver");
+
+    return; // stop further processing
+}
+};
+
+// 🔁 restart automatically
+recognition.onend = function(){
+    recognition.start();
+};
+
+
+// =============================
+// 🖱 USER ACTIVITY EVENTS
+// =============================
+
+document.onmousemove = resetTimer;
+document.onclick = resetTimer;
+document.onkeypress = resetTimer;
+document.onscroll = resetTimer;
+
+// =============================
+// 🚀 START EVERYTHING
+// =============================
+
+window.onload = function(){
+
+    
+
+    recognition.start(); // voice start
+
+    startTimer(); // timer start
+};
+
+// =============================
+// 🔔 REMINDER SYSTEM (FINAL WORKING)
+// =============================
+
+// 🚨 already triggered reminders
+let triggeredReminders = [];
+
+// ⏰ check reminders
+function checkReminders(){
+
+    fetch("/get_reminders")
+    .then(res => res.json())
+    .then(data => {
+
+        let now = new Date();
+
+        // ✅ Local date (IST correct)
+        let currentDate = now.getFullYear() + "-" +
+            String(now.getMonth() + 1).padStart(2, '0') + "-" +
+            String(now.getDate()).padStart(2, '0');
+
+        // ✅ Exact time (HH:MM)
+        let currentTime = now.toTimeString().slice(0,5);
+
+        data.forEach(rem => {
+
+            // ✅ unique ID
+            let id = rem.date + rem.time + rem.reminder;
+
+            // ✅ condition
+            if(
+                (
+                    rem.type === "once" &&
+                    rem.date === currentDate &&
+                    rem.time === currentTime
+                )
+                ||
+                (
+                    rem.type === "daily" &&
+                    rem.time === currentTime
+                )
+            ){
+
+                if(!triggeredReminders.includes(id)){
+                    console.log("🔔 TRIGGERED:", rem);
+
+                    speak(rem.reminder); // 🔊 voice alert
+
+                    triggeredReminders.push(id);
+                }
+            }
+
+        });
+
+    });
+}
+
+// 🔁 every 1 second check (test ku fast)
+setInterval(checkReminders, 1000);
+
+// 🔥 run immediately on load
+checkReminders();
+
+// 🔄 reset daily
+setInterval(() => {
+    triggeredReminders = [];
+}, 24 * 60 * 60 * 1000);
+
+
+function sendEmergencyAlert(text){
+
+    fetch("/emergency", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            message: text,
+            patient: patientName
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log("Emergency sent:", data);
+    });
+}
+
+</script>
+
+</body>
+</html>

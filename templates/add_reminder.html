@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Add Reminder</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg, #e8f5e9, #f4f7fb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* CARD */
+.container{
+    background:white;
+    padding:35px;
+    width:420px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.container:hover{
+    transform: translateY(-3px);
+}
+
+/* TITLE */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+/* LABEL */
+label{
+    font-weight:bold;
+    color:#444;
+}
+
+/* INPUTS */
+input, textarea, select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+/* FOCUS EFFECT */
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#4CAF50;
+    box-shadow:0 0 8px rgba(76,175,80,0.3);
+}
+
+/* TEXTAREA */
+textarea{
+    resize:none;
+    height:80px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    background:linear-gradient(135deg,#4CAF50,#2ecc71);
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform: scale(1.03);
+    background:linear-gradient(135deg,#43a047,#27ae60);
+}
+
+/* SUCCESS MESSAGE */
+.success{
+    color:green;
+    text-align:center;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Reminder</h2>
+
+<form action="/add_reminder" method="POST">
+
+<label>Select Date</label>
+<input type="date" name="date">
+
+<label>Select Time</label>
+<input type="time" name="time">
+
+<label>Reminder Type:</label>
+
+<select name="type">
+  <option value="once">One Time</option>
+  <option value="daily">Daily</option>
+</select>
+
+<label>Reminder Thing</label>
+<textarea name="reminder" placeholder="Example: Take medicine"></textarea>
+
+
+<button type="submit">Save Reminder</button>
+
+</form>
+{% if success %}
+<p style="color:green;">{{ success }}</p>
+{% endif %}
+
+
+
+</div>
+
+</body>
+
+</html>

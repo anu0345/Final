@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Memory</title>
+
+<style>
+
+body{
+    font-family: 'Arial';
+    background: linear-gradient(135deg, #e0f7fa, #f4f4f4);
+    text-align:center;
+}
+
+/* CARD */
+.container{
+    width: 420px;
+    margin:auto;
+    margin-top:70px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.container:hover{
+    transform: translateY(-3px);
+}
+
+/* TITLE */
+h2{
+    color:#333;
+    margin-bottom:20px;
+}
+
+/* LABEL */
+label{
+    display:block;
+    text-align:left;
+    margin-top:15px;
+    font-weight:bold;
+    color:#444;
+}
+
+/* INPUT STYLE */
+input[type="file"],
+input[type="text"]{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#007bff;
+    box-shadow:0 0 5px rgba(0,123,255,0.3);
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:12px;
+    width:100%;
+    background:linear-gradient(135deg,#007bff,#00c6ff);
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform: scale(1.03);
+    background:linear-gradient(135deg,#0056b3,#0099cc);
+}
+
+/* BACK BUTTON */
+.back-btn{
+    margin-top:15px;
+    background:#555;
+}
+
+.back-btn:hover{
+    background:#333;
+}
+
+.success{
+    color:green;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📸 Upload Memory</h2>
+
+<form method="POST" action="/memory_upload" enctype="multipart/form-data">
+
+<label>🖼️ Select Image</label>
+<input type="file" name="image" required>
+
+<label>📝 Memory Description</label>
+<input type="text" name="description" placeholder="Write memory details..." required>
+
+<button type="submit">Upload Memory</button>
+
+{% if success %}
+<p class="success">{{ success }}</p>
+{% endif %}
+
+</form>
+
+<button class="back-btn" onclick="window.location='/memory_album'">
+⬅ Back to Album
+</button>
+
+</div>
+
+</body>
+</html>
